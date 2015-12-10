@@ -1,4 +1,3 @@
-## cli.js
 #### napa.args
 __Parameters:__ A string (str), should hold the user-defined reference to the github repo  
 __Returns:__ An array  
