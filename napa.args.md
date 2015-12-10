@@ -1,3 +1,4 @@
+#### [Home](https://github.com/orbweaver-/napa/wiki/)  
 __Parameters:__ A string (str), should hold the user-defined reference to the github repo  
 __Returns:__ An array  
 * [0]: http parsable url to the repo (using napa.url(url))  
