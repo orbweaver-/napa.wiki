@@ -3,15 +3,27 @@ __Returns:__ An array
 * [0]: http parsable url to the repo (using napa.url(url))  
 * [1]: the name of the repo custom or otherwise  
 * [2]: everything after the '#' of the url  
-__Use Cases__:
-* __user/repo__  
-`['git://github.com/user/repo', 'repo', '']  `
-* __https://github.com/user/repo:testing__  
-`['https://github.com/user/repo', 'testing', '']`
-* __git://github.com/user/repo2__  
-`['git://github.com/user/repo2', 'repo2', '']`  
+
 __NOTE:__ when developing on windows, this returns zip, linux is tar.gz  
-* __angular/angular.js#v1.2.3:angular__  
-`['https://github.com/angular/angular.js/archive/v1.2.3.' + ((process.platform === 'win32') ? 'zip' : 'tar.gz'), 'angular', 'v1.2.3:angular']`  
-* __https://github.com/angular/angular.js/archive/master.zip:angular__  
-`['https://github.com/angular/angular.js/archive/master.zip', 'angular', '']`
+  
+__Use Cases__:
+
+* does not have __protocol__  
+Input: `user/repo`  
+Output: `['git://github.com/user/repo', 'repo', '']`  
+
+* has __name__ (two ':'s present)  
+Input: `https://github.com/user/repo:testing`  
+Output: `['https://github.com/user/repo', 'testing', '']`
+
+* the __name__ is the repo name  
+Input: `git://github.com/user/repo2`  
+Output: `['git://github.com/user/repo2', 'repo2', '']`  
+
+* __hash__ defined and no protocol('#' present)  
+Input: `angular/angular.js#v1.2.3:angular`  
+Output: `['https://github.com/angular/angular.js/archive/v1.2.3.' + ((process.platform === 'win32') ? 'zip' : 'tar.gz'), 'angular', 'v1.2.3:angular']`  
+
+* __hash__ with protocol defined  
+Input: `https://github.com/angular/angular.js/archive/master.zip:angular`  
+Output: `['https://github.com/angular/angular.js/archive/master.zip', 'angular', '']`  
