@@ -4,9 +4,12 @@ __Returns:__ a url
   
 ### Use cases depending on the state of 'url'
 * an object: translates it into string before any other action (url.url)  
-* does not have protocol ('://' not present)
-Input: `/user/repo`
-Output: `git://github.com/user/repo`
-* has hash ('#' present) __NOTE:__ must not define protocol ('://' present)
-Input: `/user/repo#hash`
-Output: `https://github.com/user/repo/archive/hash.zip` (or .tar.gz if not windows)
+* defines protocol ('://' present): stays the same  
+Input: `git://github.com/user/repo`  
+Output: `git://github.com/user/repo`  
+* does not have protocol ('://' not present)  
+Input: `/user/repo`  
+Output: `git://github.com/user/repo`  
+* has hash ('#' present) __NOTE:__ must not define protocol ('://' present)  
+Input: `/user/repo#hash`  
+Output: `https://github.com/user/repo/archive/hash.zip` (or .tar.gz if not windows)  
