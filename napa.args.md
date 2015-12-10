@@ -1,6 +1,6 @@
 __Parameters:__ A string (str), should hold the user-defined reference to the github repo  
 __Returns:__ An array  
-* [0]: http parsable url to the repo  
+* [0]: http parsable url to the repo (using napa.url(url))  
 * [1]: the name of the repo custom or otherwise  
 * [2]: everything after the '#' of the url  
 __Use Cases__:
